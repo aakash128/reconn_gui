@@ -889,10 +889,14 @@ class App(tk.Tk):
         return (row["ip"], int(row["port"]), row["protocol"])
 
     def click_saved(self, event):
-        # Ignore headings and the open/close arrow.
-        if (self.saved.identify_region(event.x, event.y) in ("tree", "cell")
-                and "indicator" not in self.saved.identify_element(event.x, event.y)):
-            self.toggle(self.saved.identify_row(event.y))
+        item = self.saved.identify_row(event.y)
+        # Only IP rows have an open/close arrow. Port rows reserve the same
+        # space without showing one, so a click there must still tick the port.
+        if (item not in self.saved_rows
+                and "indicator" in self.saved.identify_element(event.x, event.y)):
+            return
+        if self.saved.identify_region(event.x, event.y) in ("tree", "cell"):
+            self.toggle(item)
 
     def toggle(self, item):
         if item in self.saved_rows:
