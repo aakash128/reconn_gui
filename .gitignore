@@ -1,0 +1,10 @@
+# Your scan data
+results/
+saved_ports.json
+saved_ports.json.tmp
+
+# Local tool files
+tools/
+
+__pycache__/
+*.pyc
